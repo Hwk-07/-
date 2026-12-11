@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>古诗逐行显示</title>
+    <style>
+        body {
+            text-align: center;
+            font-size: 28px;
+        }
+        #title {
+            font-weight: bold;
+            font-size: 36px;
+            margin:30px 0;
+        }
+        #author{
+            font-size:26px;
+            color:#444;
+            margin-bottom:20px;
+        }
+        p{
+            margin:12px 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="title"></div>
+    <div id="author"></div>
+    <p id="p1"></p>
+    <p id="p2"></p>
+    <p id="p3"></p>
+    <p id="p4"></p>
+
+    <script>
+        const poemTitle = "客中行";
+        const poemAuthor = "唐 李白";
+        const poemLines = [
+            "兰陵美酒郁金香，",
+            "玉碗盛来琥珀光。",
+            "但使主人能醉客，",
+            "不知何处是他乡。"
+        ];
+
+        let index = 0;
+        let timer = null;
+
+        window.onload = function(){
+            let titleDom = document.getElementById("title");
+            let authorDom = document.getElementById("author");
+
+            titleDom.innerText = poemTitle;
+
+            setTimeout(function(){
+                authorDom.innerText = poemAuthor;
+                timer = setInterval(showLine, 2000);
+            }, 2000);
+
+            function showLine(){
+                if(index < poemLines.length){
+                    let pDom = document.getElementById("p" + (index + 1));
+                    pDom.innerText = poemLines[index];
+                    index++;
+                }else{
+                    clearInterval(timer);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
